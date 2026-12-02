@@ -4,9 +4,9 @@ import 'package:flutter_i18n/flutter_i18n.dart';
 final emailRegex = RegExp(r'^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$');
 
 /// Parses either a bare `host:port` (IP or hostname, no scheme -- e.g.
-/// `192.168.1.54:8000` or `localhost:8000`, assumed plain/insecure -- typical
+/// `192.168.1.10:8000` or `localhost:8000`, assumed plain/insecure -- typical
 /// for a local/self-hosted server reached directly, no reverse-proxy TLS) or
-/// a full `scheme://host[:port]` URL (e.g. `https://api.manga.quentincorreia.nl`
+/// a full `scheme://host[:port]` URL (e.g. `https://api.example.com`
 /// or `https://self-hosted.example:3921`, port defaulted from the scheme when
 /// omitted, secure iff the scheme is `https`). A bare hostname:port parses via
 /// [Uri.tryParse] as a bogus `scheme:opaque-path` URI (empty host), which is
