@@ -95,7 +95,7 @@ class _ReadingScreenState extends State<ReadingScreen> with AutomaticKeepAliveCl
                     onPressed: () async {
                       final order = await showMaterialModalBottomSheet<String>(
                         context: context,
-                        builder: (context) => OrderManga(filterType: FilterType.reading, defaultValue: _orderBy ?? 'title:ASC'),
+                        builder: (context) => OrderManga(filterType: FilterType.reading, defaultValue: _orderBy ?? 'last_read:DESC'),
                         animationCurve: Curves.easeIn,
                         duration: const Duration(milliseconds: 500),
                         barrierColor: const Color(0x50696969),
@@ -196,7 +196,7 @@ class _ReadingScreenState extends State<ReadingScreen> with AutomaticKeepAliveCl
   }
 
   Future<List<MangaReply>> _fetchPage(int page) async {
-    _orderBy ??= Store.getStoreInstance().getReadingOrder() ?? 'title:ASC';
+    _orderBy ??= Store.getStoreInstance().getReadingOrder() ?? 'last_read:DESC';
 
     final result = await api.manga.index(
       PaginateSearchQuery(
