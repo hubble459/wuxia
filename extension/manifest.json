@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Open in wuxia",
+  "version": "1.0.0",
+  "description": "Open the manga page you're on (or a link to one) in wuxia.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open in wuxia", "default_icon": "icon-192.png" },
+  "icons": { "192": "icon-192.png" },
+  "options_ui": { "page": "options.html", "open_in_tab": false }
+}
