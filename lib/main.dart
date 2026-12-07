@@ -16,6 +16,7 @@ import 'package:wuxia/gen/rumgap/v1/manga.pb.dart';
 import 'package:wuxia/screen/login_screen.dart';
 import 'package:wuxia/screen/manga/manga_chapter_route_loader.dart';
 import 'package:wuxia/screen/manga/manga_route_loader.dart';
+import 'package:wuxia/screen/manga/open_url_route_loader.dart';
 import 'package:wuxia/screen/root_nav_screen.dart' hide Route;
 import 'package:wuxia/screen/setting/preferred_sources_screen.dart';
 import 'package:wuxia/screen/setting/scraper_status_screen.dart';
@@ -177,6 +178,11 @@ class _WuxiaAppState extends State<WuxiaApp> {
         return MaterialPageRoute(settings: settings, builder: (context) => CommentsScreen(commentId: threadMatch));
       }
 
+      final openUrl = matchOpenUrlRoute(name);
+      if (openUrl != null) {
+        return MaterialPageRoute(settings: settings, builder: (context) => OpenUrlRouteLoader(url: openUrl));
+      }
+
       final mangaMatch = matchMangaRoute(name);
       if (mangaMatch != null) {
         return MaterialPageRoute(
@@ -238,7 +244,8 @@ class _WuxiaAppState extends State<WuxiaApp> {
             matchChapterRoute(initialRouteName) != null ||
             matchProfileRoute(initialRouteName) != null ||
             matchCommentsRoute(initialRouteName) != null ||
-            matchCommentThreadRoute(initialRouteName) != null;
+            matchCommentThreadRoute(initialRouteName) != null ||
+            matchOpenUrlRoute(initialRouteName) != null;
         if (!isDeepLink) {
           final builder = initialRouteName == Navigator.defaultRouteName
               ? (BuildContext context) => const SplashScreen()

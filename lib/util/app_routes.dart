@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:wuxia/gen/rumgap/v1/chapter.pb.dart';
 
 /// Route names for the manga detail and chapter reader screens, shared
@@ -69,4 +71,26 @@ int? matchCommentsRoute(String routeName) {
 int? matchCommentThreadRoute(String routeName) {
   final match = _commentThreadRoutePattern.firstMatch(routeName);
   return match == null ? null : int.parse(match.group(1)!);
+}
+
+/// `open/<base64url of the url>`: asks to open the manga behind a source page
+/// URL (e.g. from the browser extension) and replaces itself with
+/// `manga/<id>`. Base64url instead of percent-encoding, because its characters
+/// survive the browser and Flutter's URL handling unchanged, so the URL is
+/// always decoded exactly once.
+String openUrlRouteName(String url) => 'open/${base64Url.encode(utf8.encode(url)).replaceAll('=', '')}';
+
+final _openUrlRoutePattern = RegExp(r'^/?open/([A-Za-z0-9_-]+)$');
+
+String? matchOpenUrlRoute(String routeName) {
+  final match = _openUrlRoutePattern.firstMatch(routeName);
+  if (match == null) return null;
+  final String url;
+  try {
+    url = utf8.decode(base64Url.decode(base64Url.normalize(match.group(1)!)));
+  } on FormatException {
+    return null;
+  }
+  final uri = Uri.tryParse(url);
+  return uri != null && uri.hasAuthority && (uri.isScheme('http') || uri.isScheme('https')) ? url : null;
 }

@@ -64,7 +64,14 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) {
         return;
       }
-      Navigator.of(context).pushReplacementNamed('root_nav');
+      // A deep link that needed a login (e.g. `open/...`) passes itself along
+      // as the route's argument, to continue to it afterwards.
+      final continueTo = ModalRoute.of(context)?.settings.arguments;
+      final navigator = Navigator.of(context);
+      navigator.pushReplacementNamed('root_nav');
+      if (continueTo is String) {
+        navigator.pushNamed(continueTo);
+      }
     } catch (e) {
       if (e is GrpcError) {
         print(e);
